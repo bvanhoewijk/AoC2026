@@ -23,4 +23,4 @@ Total stars: 4/24
 
 ## Day 01: ⭐⭐
 - [x] Part 1: Very simple. Counter and sort the dict.
-- [x] Part 2: Very simple. Counter and sort the dict.
+- [x] Part 2: same
