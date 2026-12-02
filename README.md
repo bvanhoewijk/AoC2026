@@ -19,7 +19,7 @@ Total stars: 4/24
 
 ## Day 02: ⭐⭐
 - [x] Part 1: Key thing was to calculate the distance between points. Reading is difficult in the morning.
-- [x] Part 2: Maximum distance can be achieved by sequential positions (distance is always 6.). So sort the list. Printing the (translated) input helped.
+- [x] Part 2: Maximum distance can be achieved by same positions/colors after eachother (Ex: rr. distance is 6.). So sort the list. Printing the (translated) input helped.
 
 ## Day 01: ⭐⭐
 - [x] Part 1: Very simple. Counter and sort the dict.
