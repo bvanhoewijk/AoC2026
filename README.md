@@ -17,7 +17,7 @@ Goal is to solve fun programming exercises to improve my coding skills.
 
 Total stars: 4/24
 
-## Day 03: ⭐
+## Day 03: ⭐⭐
 - [x] Part 1: Iterate over all combinations of pairs of corners. 
 - [x] Part 2: This one was difficult. Rotation of vectors. Was doable by making drawing it out on paper with dx/dy and vector rotation.
 
