@@ -19,7 +19,7 @@ Total stars: 4/24
 
 ## Day 03: ⭐
 - [x] Part 1: Iterate over all combinations of pairs of corners. 
-- [ ] Part 2: 
+- [x] Part 2: This one was difficult. Rotation of vectors. Was doable by making drawing it out on paper with dx/dy and vector rotation.
 
 ## Day 02: ⭐⭐
 - [x] Part 1: Key thing was to calculate the distance between points. Reading is difficult in the morning.
