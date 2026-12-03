@@ -7,5 +7,6 @@ touch ${day}/small.txt
 touch ${day}/big.txt
 
 cp ./util/init.py ${day}/${day}.py
+git add ${day}/${day}.py
 cd ${day}
 $SHELL
