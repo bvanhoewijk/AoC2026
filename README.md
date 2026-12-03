@@ -17,6 +17,10 @@ Goal is to solve fun programming exercises to improve my coding skills.
 
 Total stars: 4/24
 
+## Day 03: ⭐
+- [x] Part 1: Iterate over all combinations of pairs of corners. 
+- [ ] Part 2: 
+
 ## Day 02: ⭐⭐
 - [x] Part 1: Key thing was to calculate the distance between points. Reading is difficult in the morning.
 - [x] Part 2: Maximum distance can be achieved by same positions/colors after eachother (Ex: rr. distance is 6.). So sort the list. Printing the (translated) input helped.
