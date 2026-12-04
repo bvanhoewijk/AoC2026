@@ -10,9 +10,9 @@ def minimum_barcode(barcode):
                 char = ""
             # So the same characters should pop up in the modulus
             if i % k in remainders:
-                remainders[i%k].append(char)
+                remainders[i%k].add(char)
             else:
-                remainders[i%k] = [char]
+                remainders[i%k] = set(char)
         if max([len("".join(set(remainders[x]))) for x in remainders]) <= 1:
             return k
 
