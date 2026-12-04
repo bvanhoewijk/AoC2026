@@ -15,7 +15,11 @@ Goal is to solve fun programming exercises to improve my coding skills.
 
 ---
 
-Total stars: 4/24
+Total stars: 8/24
+
+## Day 04: ⭐⭐
+- [x] Part 1: Find matching barcodes. As they are repeating patterns, I can use the modulo to bin and find them. This one was difficult as well.
+- [x] Part 2: I could use the same solution for part 1. 
 
 ## Day 03: ⭐⭐
 - [x] Part 1: Iterate over all combinations of pairs of corners. 
