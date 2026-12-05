@@ -15,7 +15,11 @@ Goal is to solve fun programming exercises to improve my coding skills.
 
 ---
 
-Total stars: 8/24
+Total stars: 10/24
+
+## Day 05: ⭐⭐
+- [x] Part 1: Trick is to implement the button presses correctly. After that easy peazy. 
+- [x] Part 2: Break out the loop after the limit has been reached.
 
 ## Day 04: ⭐⭐
 - [x] Part 1: Find matching barcodes. As they are repeating patterns, I can use the modulo to bin and find them. This one was difficult as well.
