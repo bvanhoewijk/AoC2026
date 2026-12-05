@@ -3,42 +3,42 @@ from itertools import combinations
 from pprint import pprint
 
 
-
 def load_dataset(file="big.txt"):
     dataset = [item.strip() for item in open(file, "r").readlines()]
     corners = []
     for i, row in enumerate(dataset):
         for j, col in enumerate(row):
             if col == "#":
-                corners.append((i,j))
+                corners.append((i, j))
     return corners
+
 
 def part1(corners):
     found = []
     a = 0
-    for (x1, y1), (x2,y2) in combinations(corners, 2):
+    for (x1, y1), (x2, y2) in combinations(corners, 2):
         if x1 < x2:
             continue
         if y2 < y1:
             continue
-        
+
         # x-coordinates are equal
         point_c = None
         point_d = None
 
         a += 1
 
-        if (x1 == x2):
+        if x1 == x2:
             point_c = ((x1 + y2 - y1), y1)
             point_d = ((x2 + y2 - y1), y2)
 
         # y-coordinates are equal
-        elif (y1 == y2):
+        elif y1 == y2:
             point_c = (x1, (y1 + x2 - x1))
-            point_d = (x2,  y2 + x2 - x1)
+            point_d = (x2, y2 + x2 - x1)
 
         # If the given coordinates forms a diagonal:
-        elif (abs(x2 - x1) == abs(y2 - y1)):
+        elif abs(x2 - x1) == abs(y2 - y1):
             point_c = (x1, y2)
             point_c = (x2, y1)
 
@@ -58,6 +58,7 @@ def part1(corners):
 
     print("Part1  Found squares:", len(found))
 
+
 def part1b(corners):
     corners = set(corners)
     found = set()
@@ -76,10 +77,11 @@ def part1b(corners):
         point_d = (x1, y1 + side)
 
         if point_c in corners and point_d in corners:
-            square = tuple(sorted([(x1, y1),(x2, y2), point_c,point_d]))
+            square = tuple(sorted([(x1, y1), (x2, y2), point_c, point_d]))
             found.add(square)
 
     print("Part1b Found squares:", len(found))
+
 
 def part2(corners):
     corners = set(corners)
@@ -103,16 +105,16 @@ def part2(corners):
         point_d = (x1 - dy, y1 + dx)
 
         if point_c in corners and point_d in corners:
-            square = tuple(sorted([(x1, y1),(x2, y2), point_c,point_d]))
+            square = tuple(sorted([(x1, y1), (x2, y2), point_c, point_d]))
             found.add(square)
 
     print("Part2  Found squares:", len(found))
+
 
 def main():
     part1(load_dataset())
     part1b(load_dataset())
     part2(load_dataset())
-    
 
 
 if __name__ == "__main__":

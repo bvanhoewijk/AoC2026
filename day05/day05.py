@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+
 def part1(buttons):
     operations = buttons.split(" ")
 
@@ -47,6 +48,7 @@ def do_operation(displayed, op=""):
             return 0
         return int(str(displayed)[:-1])
 
+
 def part2(buttons):
     operations = buttons.split(" ")
 
@@ -56,7 +58,7 @@ def part2(buttons):
 
     previous = 0
     for k in range(1000):
-        # If number of new inputs does not change we reached the limit:
+        # We reached the limit if number of new inputs did not change:
         if previous == len(outputs):
             print(f"\nMax {k} button presses")
             break
@@ -65,9 +67,10 @@ def part2(buttons):
         for input in outputs.copy():
             for x in operations:
                 res = do_operation(input, x)
-                if len(str(res)) < 5: 
+                if res < 10000:
                     outputs.add(res)
-    print("Part 2 ", sum(outputs))    
+    print("Part 2 ", sum(outputs))
+
 
 def main():
     # Small input
@@ -76,7 +79,6 @@ def main():
     buttons = open("big.txt", "r").readlines()[0]
     part1(buttons)
     part2(buttons)
-
 
 
 if __name__ == "__main__":
