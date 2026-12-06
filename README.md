@@ -15,7 +15,15 @@ Goal is to solve fun programming exercises to improve my coding skills.
 
 ---
 
-Total stars: 10/24
+Total stars: 11/24
+
+## Day 06: ⭐
+- [x] Part 1: Trim off all the edges until the center remains
+- [x] Part 2: This one was extremely difficult. My steps (with some _very_ significant help from internet):
+    - 1. Make the full grid.
+    - 2. Perform all transformations
+    - 3. Find the vector that overlaps with the rotated version. 
+    - 4. Define actual location using dx/dy.
 
 ## Day 05: ⭐⭐
 - [x] Part 1: Trick is to implement the button presses correctly. After that easy peazy. 
