@@ -17,7 +17,11 @@ Goal is to solve fun programming exercises to improve my coding skills.
 
 Total stars: 11/24
 
-## Day 06: ⭐
+## Day 07: ⭐
+- [x] Part 1: Follow the instructions and remove them from the list if they have been done.
+- [ ] Part 2: Plotting the data did not help. Probably need to do something with a system of equations...
+
+## Day 06: ⭐⭐
 - [x] Part 1: Trim off all the edges until the center remains
 - [x] Part 2: This one was extremely difficult. My steps (with some _very_ significant help from internet):
     - 1. Make the full grid.
