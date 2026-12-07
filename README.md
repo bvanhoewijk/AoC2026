@@ -22,6 +22,7 @@ Total stars: 11/24
 - [x] Part 2: Plotting the data did not help. Probably need to do something with a system of equations...
     - update: z3 is tricky. Took way too much time to fix this line: 
     - `solver.add(coordinates[name][0] == (coordinates[dependency1][0] + coordinates[dependency2][0]) / 2)`
+    - I don't like these kind of questions. 
 
 ## Day 06: ⭐⭐
 - [x] Part 1: Trim off all the edges until the center remains
