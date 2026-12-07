@@ -48,6 +48,7 @@ def part1(dataset, target):
     if target in coordinates:
         print(f"Part1: {target} at {coordinates[target][0]},{coordinates[target][1]}")
 
+
 def part2(dataset, target_name):
     coordinates = {}
     solver = z3.Solver()
@@ -63,7 +64,7 @@ def part2(dataset, target_name):
                 coordinates[name] = (z3.Real(f"{name}_x"), z3.Real(f"{name}_y"))
 
             # point = coordinates[name]
-            solver.add(coordinates[name][0] == x) 
+            solver.add(coordinates[name][0] == x)
             solver.add(coordinates[name][1] == y)
 
         elif " from " in item:
@@ -76,8 +77,11 @@ def part2(dataset, target_name):
             if name not in coordinates:
                 coordinates[name] = (z3.Real(f"{name}_x"), z3.Real(f"{name}_y"))
             if dependency not in coordinates:
-                coordinates[dependency] = (z3.Real(f"{dependency}_x"), z3.Real(f"{dependency}_y"))
-            
+                coordinates[dependency] = (
+                    z3.Real(f"{dependency}_x"),
+                    z3.Real(f"{dependency}_y"),
+                )
+
             solver.add(coordinates[name][0] == coordinates[dependency][0] + dx)
             solver.add(coordinates[name][1] == coordinates[dependency][1] + dy)
 
@@ -92,13 +96,25 @@ def part2(dataset, target_name):
                 coordinates[name] = (z3.Real(f"{name}_x"), z3.Real(f"{name}_y"))
 
             if dependency1 not in coordinates:
-                coordinates[dependency1] = (z3.Real(f"{dependency1}_x"), z3.Real(f"{dependency1}_y"))
+                coordinates[dependency1] = (
+                    z3.Real(f"{dependency1}_x"),
+                    z3.Real(f"{dependency1}_y"),
+                )
 
             if dependency2 not in coordinates:
-                coordinates[dependency2] = (z3.Real(f"{dependency2}_x"), z3.Real(f"{dependency2}_y"))
+                coordinates[dependency2] = (
+                    z3.Real(f"{dependency2}_x"),
+                    z3.Real(f"{dependency2}_y"),
+                )
 
-            solver.add(coordinates[name][0] == (coordinates[dependency1][0] + coordinates[dependency2][0]) / 2)
-            solver.add(coordinates[name][1] == (coordinates[dependency1][1] + coordinates[dependency2][1]) / 2)
+            solver.add(
+                coordinates[name][0]
+                == (coordinates[dependency1][0] + coordinates[dependency2][0]) / 2
+            )
+            solver.add(
+                coordinates[name][1]
+                == (coordinates[dependency1][1] + coordinates[dependency2][1]) / 2
+            )
         else:
             raise ValueError(f"Unrecognized input: {item}")
 
@@ -108,7 +124,10 @@ def part2(dataset, target_name):
 
     x_var, y_var = coordinates[target_name]
 
-    print(f"Part2: {target_name} at {model.evaluate(x_var, model_completion=True)},{model.evaluate(y_var,model_completion=True)}")
+    print(
+        f"Part2: {target_name} at {model.evaluate(x_var, model_completion=True)},{model.evaluate(y_var,model_completion=True)}"
+    )
+
 
 def main():
     dataset = set(item.strip() for item in open("big.txt", "r").readlines())
