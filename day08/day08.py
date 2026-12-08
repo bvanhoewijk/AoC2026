@@ -24,11 +24,7 @@ def get_character(seed: str, position: int) -> str:
     while position > length:
         # Find the step that created this position
         x = position - length
-        n = (-1 + math.isqrt(1 + 8 * x)) // 2
-
-        # # Round up if necessary
-        if n * (n + 1) // 2 < x:
-            n += 1
+        n = math.ceil((-1 + math.sqrt(1 + 8 * x)) / 2)
 
         # Length before step n
         previous_length = length + n * (n - 1) // 2
