@@ -15,11 +15,25 @@ Goal is to solve fun programming exercises to improve my coding skills.
 
 ---
 
-Total stars: 11/24
-## Day 08: ⭐
+Total stars: 16/24
+## Day 08: ⭐⭐
 - [x] Part 1: Did it the naive way by making the string. This is not going to work for Part2
-- [ ] Part 2: 
+- [x] Part 2: 
+    - I found this one again very difficult. I used help from Reddit for this one. 
+        - Length of the new string is:
+        - $L_N = L_0 + \frac{N(N+1)}{2}$
+            - Where $L_0$ = seed length
+        - Solve for N:
+            - $P = L_0 + \frac{N(N+1)}{2}$
+            - $P-L_0 = \frac{N(N+1)}{2}$
+            - $2(P-L_0) = N(N+1)$
+            - $2(P-L_0) = N^2+N$
+            - $N^2+N-2(P-L_0)=0$
+            - $N=\frac{-1\pm\sqrt{1^2-4(1)(-2(P-L_0))}}{2(1)}$
+            - $N=\frac{-1\pm\sqrt{1+8(P-L_0)}}{2}$
+            - $\boxed{N=\frac{-1+\sqrt{1+8(P-L_0)}}{2}}$
 
+        - $k=P-L_{N-1}$
 ## Day 07: ⭐⭐
 - [x] Part 1: Follow the instructions and remove them from the list if they have been done.
 - [x] Part 2: Plotting the data did not help. Probably need to do something with a system of equations...
