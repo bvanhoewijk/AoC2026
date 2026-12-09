@@ -15,7 +15,11 @@ Goal is to solve fun programming exercises to improve my coding skills.
 
 ---
 
-Total stars: 16/24
+Total stars: 17/24
+## Day 09: ⭐
+- [x] Part 1: This one took way more time than I imagined when reading the prompt. 
+- [ ] Part 2: Skipping part 2.
+
 ## Day 08: ⭐⭐
 - [x] Part 1: Did it the naive way by making the string. This is not going to work for Part2
 - [x] Part 2: 
