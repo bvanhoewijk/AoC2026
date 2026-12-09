@@ -1,112 +1,124 @@
-#!/usr/bin/env python3
+SHAPES = {
+    "|": (True, True, False, False),   # U D L R
+    "-": (False, False, True, True),
+    "F": (False, True, False, True),
+    "7": (False, True, True, False),
+    "L": (True, False, False, True),
+    "J": (True, False, True, False),
+}
 
-from re import U
+DIRS = [
+    (-1, 0),  # up
+    (1, 0),   # down
+    (0, -1),  # left
+    (0, 1),   # right
+]
 
-
-def part1(dataset):
-    pass
-
-
-def part2(dataset):
-    pass
-
-def get_value(possible_directions, current, grid):
-        left = (0, -1)
-        right = (0, 1)
-        up = (-1, 0)
-        down = (1, 0)
-
-        r, c = current
-        lnr, lnc = r + left[0], c + left[1]
-        rnr, rnc = r + right[0], c + right[1]
-        unr, unc = r + up[0], c + up[1]
-        dnr, dnc = r + down[0], c + down[1]
+OPPOSITE = [1, 0, 3, 2]
 
 
-        edges = dict({    
-            "|": (True, True, False, False), # UP DOWN LEFT RIGHT
-            "-": (False, False, True, True),
-            "F": (False, True, False, True),
-            "7": (False, True, True, False),
-            "L": (True, False, False, True),
-            "J": (True, False, True, False),
-        })
-        inv_map = {v: k for k, v in edges.items()}
+def candidate_shapes(grid, pos):
+    r, c = pos
+    candidates = []
 
-        possible = [True, True, True, True]
-        if (lnr, lnc) not in grid:
-            possible[2] = False
-        if (rnr, rnc) not in grid:
-            possible[3] = False
-        if (unr, unc) not in grid:
-            possible[0] = False
-        if (dnr, dnc) not in grid:
-            possible[1] = False
+    for shape, conn in SHAPES.items():
+        valid = True
 
-        if (lnr, lnc) in grid and grid[(lnr, lnc)] in ["|", "7", "J"]:
-            possible[2] = False
-        if (rnr, rnc) in grid and grid[(rnr, rnc)] in ["|", "F", "L"]:
-            possible[3] = False
-        if (unr, unc) in grid and grid[(unr, unc)] in ["-", "J"]:
-            possible[1] = False
-        if (dnr, dnc) in grid and grid[(dnr, dnc)] in ["-", "F"]:
-            possible[0] = False
+        for d in range(4):
+            dr, dc = DIRS[d]
+            nr, nc = r + dr, c + dc
 
-        if sum(possible) == 2:
-            return inv_map[tuple(possible)]
-        
-        return "."
+            my_conn = conn[d]
 
-def main():
-    dataset = [item.strip() for item in open("small.txt", "r").readlines()]
-    grid = dict()
-    rowsize = len(dataset)
-    colsize = len(dataset[0])
-    for r, row in enumerate(dataset):
-        for c, value in enumerate(list(row)):
-            grid[(r, c)] = value
-
-    
-    round = 0
-
-    
-
-    left = (0, -1)
-    right = (0, 1)
-    up = (-1, 0)
-    down = (1, 0)
-    dirs = [left, right, up, down]
-    while True:
-        round += 1
-        updates = []
-        for r, c in grid:
-            trace = grid[(r,c)]
-            if trace != ".":
+            # Off board
+            if (nr, nc) not in grid:
+                if my_conn:
+                    valid = False
+                    break
                 continue
 
-            possible = []
-            for i, d in enumerate(dirs):
-                nr, nc = r + d[0], c + d[1]
-                if (nr, nc) in grid and grid[(nr, nc)] != "#":
-                    possible.append(d)
-            
-            grid[(r,c)] = get_value(possible, (r,c), grid)
-            if grid[(r,c)] != ".":
-                updates.append(grid[(r,c)])
-            
-        
-        if not updates:
-            print("round ", round, len(updates))
-            break
-        else:
-            print("round ", round, len(updates))
-            
+            neighbour = grid[(nr, nc)]
 
-    for i in range(rowsize):
-        for j in range(colsize):
-            print(grid[(i, j)], sep="", end="")
-        print()
+            # Obstruction
+            if neighbour == "#":
+                if my_conn:
+                    valid = False
+                    break
+                continue
+
+            # Known trace
+            if neighbour in SHAPES:
+                neighbour_conn = SHAPES[neighbour][OPPOSITE[d]]
+
+                # If I connect, neighbour must connect back.
+                if my_conn and not neighbour_conn:
+                    valid = False
+                    break
+
+                # If neighbour connects to me, I must connect back.
+                if neighbour_conn and not my_conn:
+                    valid = False
+                    break
+
+        if valid:
+            candidates.append(shape)
+
+    return candidates
+
+
+def solve(grid):
+    changed = True
+
+    while changed:
+        changed = False
+        updates = {}
+
+        for (r, c) in grid:
+            if grid[(r, c)] != ".":
+                continue
+
+            candidates = candidate_shapes(
+                grid,
+                (r, c),
+            )
+
+            if len(candidates) == 1:
+                updates[(r, c)] = candidates[0]
+
+        for pos, value in updates.items():
+            grid[pos] = value
+            changed = True
+
+    return grid
+
+
+def print_grid(grid, rows, cols):
+    for r in range(rows):
+        print("".join(grid[(r, c)] for c in range(cols)))
         
+def part1():
+    dataset = [line.rstrip() for line in open("big.txt")]
+    
+    rows = len(dataset)
+    cols = len(dataset[0])
+
+    grid = {}
+
+    for r, row in enumerate(dataset):
+        for c, value in enumerate(row):
+            grid[(r, c)] = value
+
+    grid = solve(grid)
+    print_grid(grid,rows, cols)
+    cost = {"|" : 2, "-" : 3, "F": 5, "7": 7, "L" : 11, "J": 13, "." : 0, "#" : 0}
+    total = 0
+    for (r, c) in grid:
+        base_cost = cost[grid[r,c]]
+        total += base_cost * (1+r+1000*c)
+    print(total)
+
+def main():
+    part1()
 
 if __name__ == "__main__":
     main()
