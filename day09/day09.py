@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 
+from re import U
+
+
 def part1(dataset):
     pass
 
@@ -28,29 +31,30 @@ def get_value(possible_directions, current, grid):
             "L": (True, False, False, True),
             "J": (True, False, True, False),
         })
+        inv_map = {v: k for k, v in edges.items()}
 
-        possible = (True, True, True, True)
-        if grid[(lnr, lnc)] in ["|", "7", "J"]:
-            possible = possible and (True, True, False, True)
+        possible = [True, True, True, True]
+        if (lnr, lnc) not in grid:
+            possible[2] = False
+        if (rnr, rnc) not in grid:
+            possible[3] = False
+        if (unr, unc) not in grid:
+            possible[0] = False
+        if (dnr, dnc) not in grid:
+            possible[1] = False
 
-        if len(possible_directions) == 2:
-            if right in possible_directions and down in possible_directions:
-                return "F"
+        if (lnr, lnc) in grid and grid[(lnr, lnc)] in ["|", "7", "J"]:
+            possible[2] = False
+        if (rnr, rnc) in grid and grid[(rnr, rnc)] in ["|", "F", "L"]:
+            possible[3] = False
+        if (unr, unc) in grid and grid[(unr, unc)] in ["-", "J"]:
+            possible[1] = False
+        if (dnr, dnc) in grid and grid[(dnr, dnc)] in ["-", "F"]:
+            possible[0] = False
 
-            if down in possible_directions and left in possible_directions:
-                return "7"
-            
-            if up in possible_directions and right in possible_directions:
-                return "L"
-            
-            if up in possible_directions and left in possible_directions:
-                return "J"
-            
-            if left in possible_directions and right in possible_directions:
-                return "-"
-            
-            if up in possible_directions and down in possible_directions:
-                return "|"
+        if sum(possible) == 2:
+            return inv_map[tuple(possible)]
+        
         return "."
 
 def main():
