@@ -29,8 +29,9 @@ def get_value(possible_directions, current, grid):
             "J": (True, False, True, False),
         })
 
-
-        
+        possible = (True, True, True, True)
+        if grid[(lnr, lnc)] in ["|", "7", "J"]:
+            possible = possible and (True, True, False, True)
 
         if len(possible_directions) == 2:
             if right in possible_directions and down in possible_directions:
