@@ -15,7 +15,11 @@ Goal is to solve fun programming exercises to improve my coding skills.
 
 ---
 
-Total stars: 17/24
+Total stars: 18/24
+## Day 10: ⭐
+- [x] Part 1: Clean and simple BFS. Copy and modified code from another AoC: [2024 day20](https://github.com/bvanhoewijk/AoC2024/blob/main/day20/day20.py).
+- [ ] Part 2:
+
 ## Day 09: ⭐
 - [x] Part 1: This one took way more time than I imagined when reading the prompt. 
 - [ ] Part 2: Skipping part 2.
